@@ -18,7 +18,6 @@ See pages on the following topics:
     * [`CustomDistanceJoint`](#) (TBD)
   - [Mesh Generation](#) (TBD)
     * [`VerletRopeMesh`](#) (TBD)
-* [Demo Examples](#) (TBD)
 * [FAQ](#) (TBD)
 
 ## Features
