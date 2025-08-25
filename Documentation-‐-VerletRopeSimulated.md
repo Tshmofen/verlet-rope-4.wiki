@@ -4,7 +4,7 @@ This page provides descriptions and notes for each exported variable of `VerletR
 ## Export Description
 
 ### Actions
-| Exported Action | How it works |
+| Button Action | How it works |
 |--|--|
 | Reset Rope (Apply Changes) | Propagates all updated values to the internal logic and resets the rope to the initial position. |
 | Add Simulated Joint        | Adds a child `VerletRopeSimulatedJoint` to the current rope node in the edited scene. |
@@ -57,7 +57,7 @@ This page provides descriptions and notes for each exported variable of `VerletR
 | Ray Cast Hit Back Faces  | Enables collision hits to back faces for internal ray casting. |
 
 ### Quick Presets Actions
-| Exported Action | How it works |
+| Button Action | How it works |
 |--|--|
 | Preset - Base Wind | Creates reversible editor action and configures wind values: <br/> `ApplyWind = true` <br/> `WindDirection = (0, 0, 100)` <br/> `WindNoiseMin = 0.05` <br/> `WindNoiseMax = 1.0` <br/> `WindNoise = new FastNoiseLite with { Frequency = 0.03 }` |
 | Preset - Floating Rope | Creates reversible editor action and configures float values: <br/> `Stiffness = 0.5` <br/> `StiffnessIterations = 2` <br/> `ApplyDamping = true` <br/> `DampingFactor = 2000.0`|
