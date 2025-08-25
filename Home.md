@@ -10,7 +10,7 @@ See pages on the following topics:
 * [How-to-use Guide](/Tshmofen/verlet-rope-4/wiki/Guide-%E2%80%90-How%E2%80%90to%E2%80%90use) (TBD)
 * **`Documentation`**
   - `Full-featured Ropes`
-    * [`VerletRopeSimulated`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulated) (TBD)
+    * [`VerletRopeSimulated`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulated)
     * [`VerletRopeRigidBody`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeRigidBody) (TBD)
   - `Custom Joints`
     * [`VerletRopeSimulatedJoint`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulatedJoint) (TBD)
