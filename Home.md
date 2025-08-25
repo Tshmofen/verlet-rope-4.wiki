@@ -6,19 +6,19 @@ It is an .NET 8 addon for Godot 4.4+ that introduces useful nodes for creating d
 
 ## Contents
 See pages on the following topics:
-* [Installation Guide](#) (TBD)
-* [How-to-use Guide](#) (TBD)
-* [Documentation](#) (TBD)
-  - [Full-featured Ropes](#) (TBD)
-    * [`VerletRopeSimulated`](#) (TBD)
-    * [`VerletRopeRigidBody`](#) (TBD)
-  - [Custom Joints](#) (TBD)
-    * [`VerletRopeSimulatedJoint`](#) (TBD)
-    * [`VerletRopeRigidJoint`](#) (TBD)
-    * [`CustomDistanceJoint`](#) (TBD)
-  - [Mesh Generation](#) (TBD)
-    * [`VerletRopeMesh`](#) (TBD)
-* [FAQ](#) (TBD)
+* [Installation Guide](/Tshmofen/verlet-rope-4/wiki/Guide-%E2%80%90-Installation) (TBD)
+* [How-to-use Guide](/Tshmofen/verlet-rope-4/wiki/Guide-%E2%80%90-How%E2%80%90to%E2%80%90use) (TBD)
+* **`Documentation`**
+  - `Full-featured Ropes`
+    * [`VerletRopeSimulated`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulated) (TBD)
+    * [`VerletRopeRigidBody`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeRigidBody) (TBD)
+  - `Custom Joints`
+    * [`VerletRopeSimulatedJoint`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulatedJoint) (TBD)
+    * [`VerletRopeRigidJoint`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeRigidJoint) (TBD)
+    * [`CustomDistanceJoint`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-CustomDistanceJoint) (TBD)
+  - `Mesh Generation`
+    * [`VerletRopeMesh`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeMesh) (TBD)
+* [FAQ](/Tshmofen/verlet-rope-4/wiki/Guide-%E2%80%90-FAQ) (TBD)
 
 ## Features
 **Currently, the addon provides the following features:**
