@@ -1,4 +1,4 @@
-# VerletRopeSimulated Node
+# `VerletRopeSimulated` Node
 This page provides descriptions and notes for each exported variable of `VerletRopeSimulated` node and provides additional details for it's overall usage.
 
 ## Export Description
@@ -75,11 +75,12 @@ This section is inherited from `VerletRopeMesh` node.
 | Material Override              | Propagates custom material for internal `VerletRopeMesh` rendering. |
 
 ## Notes
+* Unfortunately property descriptions are not available within the editor until https://github.com/godotengine/godot-proposals/issues/8269 gets implemented - the descriptions are available in the code.
 * Odd number of `SimulationParticles` is recommended for ropes attached on both sides (when using corresponding `VerletRopeSimulatedJoint`) for a smoother rope at its lowest point.
 *  Use global saved `FastNoiseLite` resource across different ropes for a global wind setting.
 * `SimulationRate` can be used to increase performance by lowering it when rope is not moving much or is far away.
 * Dynamic collisions will provide best results with simple shapes like spheres, cylinders or capsules that are equally centered on itself, complex geometry might not collide very well.
 
 ## Related Pages
-* [VerletRopeSimulatedJoint](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulatedJoint) - can being created by embed tool button and is used to connect the rope to other bodies.
+* [VerletRopeSimulatedJoint](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulatedJoint) - is being created by embed `Add Simulated Joint` tool button and is used to connect this rope instance to other bodies.
 * [VerletRopeMesh](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeMesh) - is used internally by this node to render the actual rope mesh.
