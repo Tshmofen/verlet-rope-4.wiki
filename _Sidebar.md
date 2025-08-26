@@ -1,1 +1,0 @@
-*Unfortunately property descriptions are not available within the Godot editor until <https://github.com/godotengine/godot-proposals/issues/8269> gets implemented, please refer to this documentation for details until then.*
