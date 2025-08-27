@@ -11,7 +11,7 @@ See pages on the following topics:
 * **`Documentation`**
   - `Full-featured Ropes`
     * [`VerletRopeSimulated`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulated)
-    * [`VerletRopeRigidBody`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeRigidBody) (TBD)
+    * [`VerletRopeRigidBody`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeRigidBody)
   - `Custom Joints`
     * [`VerletRopeSimulatedJoint`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulatedJoint) (TBD)
     * [`VerletRopeRigidJoint`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeRigidJoint) (TBD)
