@@ -55,7 +55,7 @@ This section is inherited from [VerletRopeMesh](https://github.com/Tshmofen/verl
 | Material Override              | Propagates custom material for internal `VerletRopeMesh` rendering. |
 
 ## Notes
-* This node exposes much less simulation settings as it is relies on internal engine physics behavior to be able to affect other bodies. Unfortunately because of that looks a bit more crude as rope particles are not as free in their movement. If you do not need to affect other bodies physically - refer to [VerletRopeSimulated](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulated)
+* This node exposes much less simulation settings as it is relies on internal engine physics behavior to be able to affect other bodies. Unfortunately because of that it looks a bit more crude as rope particles are not as free in their movement. If you do not need to affect other bodies physically - refer to [VerletRopeSimulated](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulated) node for better visuals.
 
 ## Related Pages
 * [VerletRopeRigidJoint](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeRigidJoint) - is being created by embed `Add Rigid Joint` tool button and is used to connect this rope instance to other bodies.
