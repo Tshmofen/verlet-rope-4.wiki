@@ -64,7 +64,7 @@ This page provides descriptions and notes for each exported variable of `VerletR
 | Preset - All Collisions | Creates reversible editor action and configures collision values: <br/> `RopeCollisionType = All` <br/> `RopeCollisionBehavior = SlideStretch` <br/> `SlideCollisionStretch = 1.05` <br/> `IgnoreCollisionStretch = 5.0` <br/> `MaxDynamicCollisions = 4` <br/> `DynamicCollisionTrackingMargin = 1.0` |
 
 ### Visuals
-This section is inherited from `VerletRopeMesh` node.
+This section is inherited from [VerletRopeMesh](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeMesh) node.
 | Export variable | How it works |
 |--|--|
 | Rope Length                    | Determines total target length of the rope, it is just a base value and actual length might be different depending on physics and configured behavior. |
