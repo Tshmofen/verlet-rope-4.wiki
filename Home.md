@@ -13,7 +13,7 @@ See pages on the following topics:
     * [`VerletRopeSimulated`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulated)
     * [`VerletRopeRigidBody`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeRigidBody)
   - `Custom Joints`
-    * [`VerletRopeSimulatedJoint`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulatedJoint) (TBD)
+    * [`VerletRopeSimulatedJoint`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulatedJoint)
     * [`VerletRopeRigidJoint`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeRigidJoint) (TBD)
     * [`CustomDistanceJoint`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-CustomDistanceJoint) (TBD)
   - `Mesh Generation`
