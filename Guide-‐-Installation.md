@@ -56,4 +56,4 @@ To see examples of all configured nodes, you can download and checkout the demo 
      - It showcases all the available nodes configured in one scene.
      - To see physical ropes and some moving parts in action, just hit the `Play` button.
 
-###### That's it, enjoy cool ropes!
+<sub><sup>That's it, enjoy cool ropes!</sup></sub>
