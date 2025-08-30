@@ -1,5 +1,7 @@
 # `VerletRopeSimulatedJoint` Node
-This page provides descriptions and notes for each exported variable of `VerletRopeSimulatedJoint` node and provides additional details for it's overall usage.
+This node is used to attach a `VerletRopeSimulated` rope to both physical and non-physical objects in the scene. It is intended to be used for visual elements like draping cables, moving hooks or tethers where only start and end positions are important for visuals and simulation.
+
+By default it provides a one-way constraint, meaning the rope will follow the connected bodies, but it will not physically affect them, resulting in purely visual behavior. It also possible to enable `Distance Joint` allowing to configure additional constraint on connected `PhysicsBody3D` nodes providing illusion of rope preventing the bodies from separating.
 
 ## Export Description
 
@@ -40,5 +42,3 @@ This page provides descriptions and notes for each exported variable of `VerletR
 ## Related Pages
 * [VerletRopeSimulated](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulated) - is the rope variant this joint applies constraints to.
 * [CustomDistanceJoint](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-CustomDistanceJoint) - is used internally by this node to apply distance constraint.
-
-
