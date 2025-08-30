@@ -1,5 +1,7 @@
 # `VerletRopeSimulated` Node
-This page provides descriptions and notes for each exported variable of `VerletRopeSimulated` node and provides additional details for it's overall usage.
+This node implements dynamic, simulation-driven ropes that (depending on configuration) can swing, sag, and collide with the environment even within the Editor. It can be used for simulating realistic cables, vines, chains, or any other flexible connectors that react to gravity, wind forces or external physical bodies.
+
+The rope works by simulating a set of points using [Verlet Integration](https://en.wikipedia.org/wiki/Verlet_integration) approach and by applying additional constraints and force on top of that. The final rendering is being done using internal `VerletRopeMesh` node.
 
 ## Export Description
 
