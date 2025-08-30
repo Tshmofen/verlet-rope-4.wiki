@@ -1,5 +1,7 @@
 # `VerletRopeRigidJoint` Node
-This page provides descriptions and notes for each exported variable of `VerletRopeRigidJoint` node and provides additional details for it's overall usage.
+This node is used to physically attach a `VerletRopeRigidBody` to other objects in the scene using the engine's physics joints. It is helpful for creating interactive setups, e.g. a platform with swinging rope or a wrecking ball chained to a crane, and any other physical interactions.
+
+It functions by creating internal `PinJoint3D` connections, allowing you to pin either the start, the end, or both points of the rope to the specific `PhysicsBody3D` nodes or static points in the world.
 
 ## Export Description
 
@@ -26,7 +28,7 @@ This page provides descriptions and notes for each exported variable of `VerletR
 | End Custom Location       | A custom location for the end of the Rope and corresponding `PinJoint3D`. If `End Body` is specified, is used as custom joint location for physics calculations - otherwise behaves as simple `PinJoint3D` initial `GlobalPosition`. |
 
 ## Notes
-* As this node relies on the internal physics engine, connected physical bodies will always be affected (and if you just specify custom location, it will not be following as `PinJoint3D` is just created in place). If you want to attach rope to something without affecting physics refer to [VerletRopeSimulated](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulated) and corresponding joint.
+* As this node relies on the internal physics engine, connected physical bodies and the rope will always be affecting each other. If you want to attach rope to something without affecting physics refer to [VerletRopeSimulated](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulated) and corresponding joint.
 
 ## Related Pages
 * [VerletRopeRigidBody](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeRigidBody) - is the rope variant this joint applies constraints to.
