@@ -1,5 +1,7 @@
 # `VerletRopeRigidBody` Node
-This page provides descriptions and notes for each exported variable of `VerletRopeRigidBody` node and provides additional details for it's overall usage.
+This node implements rope fully relying on the engine's built-in physics system, allowing it to cover cases when the rope needs to physically interact with and exert forces on other objects in the scene, such as pushing crates or swinging into characters.
+
+It implements a physics-based rope by connecting a chain of internal `RigidBody3D` nodes using `PinJoint3D`s. However, this reliance on rigid bodies results in a less smooth and more computationally expensive simulation compared to the `VerletRopeSimulated` node. It offers fewer direct simulation controls and can appear more "crude" in its movement, trading nicer visual for robust physical interactions with the environment.
 
 ## Export Description
 
@@ -55,7 +57,7 @@ This section is inherited from [VerletRopeMesh](https://github.com/Tshmofen/verl
 | Material Override              | Propagates custom material for internal `VerletRopeMesh` rendering. |
 
 ## Notes
-* This node exposes much less simulation settings as it is relies on internal engine physics behavior to be able to affect other bodies. Unfortunately because of that it looks a bit more crude as rope particles are not as free in their movement. If you do not need to affect other bodies physically - refer to [VerletRopeSimulated](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulated) node for better visuals.
+* If you do not need to affect other bodies physically - refer to [VerletRopeSimulated](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulated) node for better visuals and rope behavior.
 
 ## Related Pages
 * [VerletRopeRigidJoint](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeRigidJoint) - is being created by embed `Add Rigid Joint` tool button and is used to connect this rope instance to other bodies.
