@@ -6,7 +6,7 @@ It is an .NET 8 addon for Godot 4.4+ that introduces useful nodes for creating d
 
 ## Contents
 See pages on the following topics:
-* [Installation Guide](/Tshmofen/verlet-rope-4/wiki/Guide-%E2%80%90-Installation) (TBD)
+* [Installation Guide](/Tshmofen/verlet-rope-4/wiki/Guide-%E2%80%90-Installation)
 * [How-to-use Guide](/Tshmofen/verlet-rope-4/wiki/Guide-%E2%80%90-How%E2%80%90to%E2%80%90use) (TBD)
 * **`Documentation`**
   - `Full-featured Ropes`
