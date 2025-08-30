@@ -17,7 +17,7 @@ See pages on the following topics:
     * [`VerletRopeRigidJoint`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeRigidJoint)
     * [`CustomDistanceJoint`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-CustomDistanceJoint)
   - `Mesh Generation`
-    * [`VerletRopeMesh`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeMesh) (TBD)
+    * [`VerletRopeMesh`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeMesh)
 * [FAQ](/Tshmofen/verlet-rope-4/wiki/Guide-%E2%80%90-FAQ) (TBD)
 
 ## Features
