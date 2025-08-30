@@ -5,16 +5,6 @@ This node works by applying force on both connected bodies at the point of conne
 
 ## Export Description
 
-### Actions
-| Button Action | How it works |
-|--|--|
-| Reset Joint (Apply Changes) | Propagates all updated values to the internal logic and resets the joint and connect rope to the initial state. |
-
-### References
-| Export variable | How it works |
-|--|--|
-| Verlet Rope | A `VerletRopeSimulated` node instance to which join constraints will be applied to. Automatically assigns current parent if it is of needed type and the value is currently unset. |
-
 ### Connection Settings
 | Export variable | How it works |
 |--|--|
