@@ -1,22 +1,54 @@
-This page provides descriptions and notes for each exported variable of `VerletRopeMesh` node and provides additional details for it's overall usage.
+# `VerletRopeMesh` Node
+This node is a dedicated visual component that generates and renders a dynamic rope mesh from a provided set of points. It handles all aspects of the rope's appearance, but contains no physical logic itself - physics to be driven by a simulation provider, which calculates particle positions externally and updates them every frame. 
 
-## Export Variables
+This node works by generating plane mesh in relation to the current main `Camera3D` position and the distance to it. It will not produce any results without external programmatic access (checkout corresponding section below for details). Also, see properties below for allowed behavior configuration.
+
+## Export Description
 
 ### Visuals
-This section is inherited from [VerletRopeMesh](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeMesh) node.
 | Export variable | How it works |
 |--|--|
-| Rope Length                    | Determines total target length of the rope, it is just a base value and actual length might be different depending on physics and configured behavior. |
+| Rope Length                    | Determines total target length of the rope, it is just a base value and actual length might be different depending on physics provider and configured behavior. |
 | Rope Width                     |  Determines visual width of the rope, does not affect rope behavior. Ropes are flat, but always look at the camera, so width effectively behaves as a diameter.|
 | Subdivision Lod Distance       | If distance to the particle is greater than this value, the corresponding segment is not subdivided for rendering. |
-| Use Debug Particles            | Draws orientation axis from every actual particle positions when enabled. |
 | Use Visible On Screen Notifier | Creates a child `VisibleOnScreenNotifier3D` for the rope when enabled. Is only triggered on `_Ready` calls. |
+| Use Debug Particles            | Draws orientation axis from every actual particle positions when enabled. |
 
 ## Programmatic Access
-(TBD)
+The node is designed to be driven by an external simulation. To use it programmatically, you must generate the particle data representing the rope's shape and call its main drawing function every time you want it to be updated (usually every frame).
 
-## Notes
-* This node is just an util used to generate rope-like meshes from the set of points - all actual physics/movement logic have to be handled outside of it and just passed in on each update frame.
+| Access Point | How it works |
+|--|--|
+| Method `void DrawRopeParticles(RopeParticleData particles)` | The primary method used to update and render the rope mesh. You must pass in a `RopeParticleData` object containing the current positions of all simulation particles. This method handles all mesh-related generation automatically. |
+| Property `bool IsRopeVisible` | A property that returns `true` if the rope is currently visible on screen (requires `UseVisibleOnScreenNotifier` property to be enabled). This can be used to skip simulation logic for off-screen ropes to improve performance. |
+
+### `RopeParticleData` Class
+This class is a container for the array of particles that define the rope's shape. It is required to use in the `DrawRopeParticles` method.
+
+| Static Method | How it works |
+|--|--|
+| `RopeParticleData GenerateParticleData(List<Vector3> particlePositions)` | Generates particle data from a custom list of positions. It allows for complete control over the initial rope shape. |
+| `RopeParticleData GenerateParticleData(Vector3 start, Vector3 end, Vector3 initialAcceleration, int particleCount, float segmentLength)` | Generates particle data for a straight rope between two points. |
+
+### `RopeParticle` Struct
+This structure holds the data for a single particle in the rope simulation. It is expected to be fetched from `RopeParticleData` as reference and corresponding values to be updated every logical frame.
+
+| Property | Description |
+|--|--|
+| `Vector3 PositionCurrent`  | The current position of the particle for this frame. |
+| `Vector3 PositionPrevious` | The position of the particle from the previous frame. Used to calculate velocity. |
+| `Vector3 Acceleration`     | The acceleration applied to this particle (i.e. combined from gravity, wind or any other forces). |
+| `bool IsAttached`          | Indicates whether particle's position is locked and not simulated (e.g. for attachment points), it's just indicates how it have to be handled by external simulation provider and doesn't actually affect anything internally. |
+
+### Usage
+
+A typical simulation loop in a parent node would look like this:
+
+1.  **Initialize**: Generate the initial `RopeParticleData` in `_Ready()` and prepare Mesh instance, e.g. `_verletRopeMesh`.
+2.  **Simulate**: In `_PhysicsProcess(double delta)`, update the `PositionCurrent` and `PositionPrevious` of each particle based on your custom physics, constraints, and collisions.
+3.  **Render**: After updating the particle positions, call `_verletRopeMesh.DrawRopeParticles(myParticleData)` to render the current state.
+
+This design separates the visual representation from the physics logic, allowing to create custom rope behaviors while leveraging the built-in, completely separated mesh generation.
 
 ## Related Pages
 * [VerletRopeSimulated](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulated) - `VerletRopeMesh` is being used internally for visuals rendering.
