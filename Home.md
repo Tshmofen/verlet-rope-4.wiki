@@ -15,7 +15,7 @@ See pages on the following topics:
   - `Custom Joints`
     * [`VerletRopeSimulatedJoint`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulatedJoint)
     * [`VerletRopeRigidJoint`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeRigidJoint)
-    * [`CustomDistanceJoint`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-CustomDistanceJoint) (TBD)
+    * [`CustomDistanceJoint`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-CustomDistanceJoint)
   - `Mesh Generation`
     * [`VerletRopeMesh`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeMesh) (TBD)
 * [FAQ](/Tshmofen/verlet-rope-4/wiki/Guide-%E2%80%90-FAQ) (TBD)
