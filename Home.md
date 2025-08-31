@@ -5,7 +5,7 @@
  
 This is a .NET 8 addon for Godot 4.4+ .NET that provides a flexible toolkit for creating dynamic and physics-based ropes in 3D scenes. It offers two specialized types of ropes: 
 * The customizable `VerletRopeSimulated` for smooth and performant visual ropes that react to environment, wind and gravity using Verlet Integration;
-* And the physics-engine based `VerletRopeRigidBody` for ropes that can push and collide with other objects in the game world.
+* And the physics-engine based `VerletRopeRigid` for ropes that can push and collide with other objects in the game world.
 
 Using those nodes it is possible to create a lot of different interactive situations: simple swinging chains, complex grappling hooks, draping cables, rope-connected physics bodies, realistic pulley systems, interactive vines, and many other things. Refer to the documentation below to see specific nodes descriptions and guides on setup and usage.
 
@@ -18,11 +18,11 @@ See pages on the following topics:
 * **`Documentation`**
   - `Full-featured Ropes`
     * [`VerletRopeSimulated`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulated)
-    * [`VerletRopeRigidBody`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeRigidBody)
+    * [`VerletRopeRigid`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeRigid)
   - `Custom Joints`
-    * [`VerletRopeSimulatedJoint`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulatedJoint)
-    * [`VerletRopeRigidJoint`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeRigidJoint)
-    * [`CustomDistanceJoint`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-CustomDistanceJoint)
+    * [`VerletJointSimulated`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletJointSimulated)
+    * [`VerletJointRigid`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletJointRigid)
+    * [`DistanceForceJoint`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-DistanceForceJoint)
   - `Mesh Generation`
     * [`VerletRopeMesh`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeMesh)
 * [FAQ](/Tshmofen/verlet-rope-4/wiki/Guide-%E2%80%90-FAQ)
@@ -32,11 +32,11 @@ See pages on the following topics:
 - **Adds `VerletRopeMesh` node** that generates flat-plane mesh using tessellation with Catmull-Rom splines *(Used internally by built-in nodes, but can be accessed directly in the code to generate a mesh manually).*
 - **Adds different variants of Rope nodes**:
   * `VerletRopeSimulated` - purely based on [verlet-integration](https://en.wikipedia.org/wiki/Verlet_integration) technique and provides beautiful rope-like movements with support for lightweight external collisions, but doesn't allow rope to affect other physical bodies.
-  * `VerletRopeRigidBody` - relies on engine physics for rope movement (using pre-generated bodies and joints) and allows full two-way interaction with the environment, but is less rope-like and is more performance heavy. 
+  * `VerletRopeRigid` - relies on engine physics for rope movement (using pre-generated bodies and joints) and allows full two-way interaction with the environment, but is less rope-like and is more performance heavy. 
 - **Adds different variants of Rope joint nodes**:
-  * `VerletRopeSimulatedJoint` - Allows connecting `VerletRopeSimulated` ends to `Node3D` and/or to `PhysicsBody3D` objects. When physics objects are connected, it also allows to create `CustomDistanceJoint` internally (see description below).
-  * `VerletRopeRigidJoint` - Allows connecting `VerletRopeRigidBody` ends to `Node3D` and/or to `PhysicsBody3D` objects. Uses engine's built-in `PinJoint3D` internally to connect physics bodies.
-  * `CustomDistanceJoint` - General purpose node implementing a distance joint between two physics objects, it is pulling them with specified force when set max distance is exceeded.
+  * `VerletJointSimulated` - Allows connecting `VerletRopeSimulated` ends to `Node3D` and/or to `PhysicsBody3D` objects. When physics objects are connected, it also allows to create `CustomDistanceJoint` internally (see description below).
+  * `VerletJointRigid` - Allows connecting `VerletRopeRigid` ends to `Node3D` and/or to `PhysicsBody3D` objects. Uses engine's built-in `PinJoint3D` internally to connect physics bodies.
+  * `DistanceForceJoint` - General purpose node implementing a distance joint between two physics objects, it is pulling them with specified force when set max distance is exceeded.
 - **Exposes many adjustable parameters for ropes**: particle & segment counts; length & width; custom simulation rates; wind & gravity forces; customizable damping; customizable visuals; and other fine-tunning settings specific to each rope variant.
 - **Provides `VisibleOnScreenNotifier3D` support** (optional, integrated and automatic) for performance improvement when needed.
 - **Implements advanced performance-friendly slide collisions** (for `VerletRopeSimulated`) with static mode `O(n)` and dynamic mode `O(n*m)` raycasts complexity (where `n` - rope particles, `m` - affected dynamic bodies).
