@@ -1,8 +1,15 @@
 ***The Wiki is prepared for currently unreleased version 2.0 and so is not yet ready - please refer to [main page `readme.md`](https://github.com/Tshmofen/verlet-rope-4) for up-to-date documentation.***
 
 # Verlet Rope 4
-**Welcome to the `Verlet Rope 4` wiki!**  
-It is an .NET 8 addon for Godot 4.4+ that introduces useful nodes for creating dynamic rope meshes with realistic behavior that can also affect or be affected by physical objects around them.
+**Welcome to the `Verlet Rope 4` wiki!** 
+ 
+This is a .NET 8 addon for Godot 4.4+ .NET that provides a flexible toolkit for creating dynamic and physics-based ropes in 3D scenes. It offers two specialized types of ropes: 
+* The customizable `VerletRopeSimulated` for smooth and performant visual ropes that react to environment, wind and gravity using Verlet Integration;
+* And the physics-engine based `VerletRopeRigidBody` for ropes that can push and collide with other objects in the game world.
+
+Using those nodes it is possible to create a lot of different interactive situations: simple swinging chains, complex grappling hooks, draping cables, rope-connected physics bodies, realistic pulley systems, interactive vines, and many other things. Refer to the documentation below to see specific nodes descriptions and guides on setup and usage.
+
+*And if you have any questions, feel free to ask in the [Issues](https://github.com/Tshmofen/verlet-rope-4/issues) section of this GitHub page. Thanks for the visit! <sub>Tshmofen / Timofey Ivanov <sub>*
 
 ## Contents
 See pages on the following topics:
