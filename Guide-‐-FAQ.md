@@ -4,6 +4,11 @@
 * **Q: I get errors when trying to enable the addon. What should I do?**
   * **A**: This is typically related to the .NET version or missed setup steps. Ensure that you have followed all the steps from [Installation](https://github.com/Tshmofen/verlet-rope-4/wiki/Guide-%E2%80%90-Installation) article and all requirements are correctly installed.
 
+* **Q: I don't have .NET installed and don't want to install it. Is there a GDScript version?**
+  * **A**: Author is not interested in moving this addon away from .NET or supporting two separate versions.
+    - You might find some luck checking up on [migration of the addon to GDScript](https://github.com/sanyabeast/verlet_rope_4_gd) from [@sanyabeast](https://github.com/sanyabeast), at the time `v1.2.0` was used as base.
+    - Also you might refer to [the original addon](https://github.com/2nafish117/godot-verlet-rope/tree/master/addons/verlet_rope_gd) version for Godot 3 from [@2nafish117](https://github.com/2nafish117) that had full implementation in GDScript, but obviously is quite outdated.
+
 ## Nodes
 * **Q: What's the difference between `VerletRopeSimulated` and `VerletRopeRigidBody`?**
   * **A**: The `VerletRopeSimulated` node uses a custom Verlet integration physics simulation: it offers smoother visuals, more simulation controls, and is best for ropes that need to look realistic but don't need to interact with physics engine directly. The `VerletRopeRigidBody` node is built from a chain of `RigidBody3D` nodes: it is less smooth and offers fewer controls, but can physically interact with and exert forces on other objects in the scene, making it the choice for interactive physics.
@@ -33,4 +38,4 @@
   * **A**: Assign a simple tiling texture as `Albedo` and alter the `UV1` of the `Material Override` to fit the repeated material on the rope as you need.
 
 * **Q: How to synchronize wind effect across multiple ropes?**
-  * **A**: Create a single `FastNoiseLite` resource and reuse it across your ropes in `Wind Nouse` property - it will synchronize the wind values of nearby ropes. The current wind force is determined using rope particle position and system time.
+  * **A**: Create a single `FastNoiseLite` resource and reuse it across your ropes in `Wind Noise` property - it will synchronize the wind values of nearby ropes. The current wind force is determined using rope particle position and system time.
