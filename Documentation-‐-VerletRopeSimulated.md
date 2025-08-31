@@ -9,7 +9,7 @@ The rope works by simulating a set of points using [Verlet Integration](https://
 | Button Action | How it works |
 |--|--|
 | Reset Rope (Apply Changes) | Propagates all updated values to the internal logic and resets the rope to the initial position. |
-| Add Simulated Joint        | Adds a child `VerletRopeSimulatedJoint` to the current rope node in the edited scene. |
+| Add Simulated Joint        | Adds a child `VerletJointSimulated` to the current rope node in the edited scene. |
 
 ### Simulation
 | Export variable | How it works |
@@ -19,7 +19,7 @@ The rope works by simulating a set of points using [Verlet Integration](https://
 | Stiffness             | Akin to elasticity - it controls how much the verlet constraint corrects the rope to the expected positions. |
 | Stiffness Iterations  | Number of stiffing cycles per frame, higher values gives more accurate simulation for lengthy ropes with many simulation particles. Adjust it if you find that the rope is sagging or stretching too much. |
 | Preprocess Iterations | Number of frames (at `1/60` delta rate) to be precalculated on rope creation to make it start position to be in more natural state. |
-| Is Disabled When Invisible | Determines if the rope simulation is disabled when the rope is not on the screen (only available when `UseVisibleOn ScreenNotifier = true`). If `VerletRopeSimulatedJoint` is used to connect bodies, it might be better to disable this option to prevent de-syncs. |
+| Is Disabled When Invisible | Determines if the rope simulation is disabled when the rope is not on the screen (only available when `UseVisibleOn ScreenNotifier = true`). If `VerletJointSimulated` is used to connect bodies, it might be better to disable this option to prevent de-syncs. |
 | Simulation Behavior   | Determines how rope is being simulated: <br/> `None` - Rope is disabled; <br/> `Game` - Only simulated in the game; <br/> `Editor` - Rope is simulated in both game and editor; <br/> `Selected` - Rope is simulated in game and only simulated in editor when selected. |
 
 ### Gravity
@@ -77,12 +77,11 @@ This section is inherited from [VerletRopeMesh](https://github.com/Tshmofen/verl
 | Material Override              | Propagates custom material for internal `VerletRopeMesh` rendering. |
 
 ## Notes
-* Unfortunately property descriptions are not available within the editor until https://github.com/godotengine/godot-proposals/issues/8269 gets implemented - the descriptions are available in the code.
-* Odd number of `SimulationParticles` is recommended for ropes attached on both sides (when using corresponding `VerletRopeSimulatedJoint`) for a smoother rope at its lowest point.
+* Odd number of `SimulationParticles` is recommended for ropes attached on both sides (when using corresponding `VerletJointSimulated`) for a smoother rope at its lowest point.
 *  Use global saved `FastNoiseLite` resource across different ropes for a global wind setting.
 * `SimulationRate` can be used to increase performance by lowering it when rope is not moving much or is far away.
 * Dynamic collisions will provide best results with simple shapes like spheres, cylinders or capsules that are equally centered on itself, complex geometry might not collide very well.
 
 ## Related Pages
-* [VerletRopeSimulatedJoint](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulatedJoint) - is being created by embed `Add Simulated Joint` tool button and is used to connect this rope instance to other bodies.
+* [VerletJointSimulated](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletJointSimulated) - is being created by embed `Add Simulated Joint` tool button and is used to connect this rope instance to other bodies.
 * [VerletRopeMesh](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeMesh) - is used internally by this node to render the actual rope mesh.
