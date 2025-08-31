@@ -60,5 +60,5 @@ This design separates the visual representation from the physics logic, allowing
 
 ## Related Pages
 * [VerletRopeSimulated](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulated) - `VerletRopeMesh` is being used internally for visuals rendering.
-* [VerletRopeRigidBody](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeRigidBody) - `VerletRopeMesh` is being used internally for visuals rendering.
+* [VerletRopeRigid](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeRigid) - `VerletRopeMesh` is being used internally for visuals rendering.
 
