@@ -35,10 +35,18 @@ This structure holds the data for a single particle in the rope simulation. It i
 
 | Property | Description |
 |--|--|
-| `Vector3 PositionCurrent`  | The current position of the particle for this frame. |
-| `Vector3 PositionPrevious` | The position of the particle from the previous frame. Used to calculate velocity. |
-| `Vector3 Acceleration`     | The acceleration applied to this particle (i.e. combined from gravity, wind or any other forces). |
-| `bool IsAttached`          | Indicates whether particle's position is locked and not simulated (e.g. for attachment points), it's just indicates how it have to be handled by external simulation provider and doesn't actually affect anything internally. |
+| `Vector3 PositionCurrent`  | The current position of the particle for this frame - used for mesh generation. |
+| `Vector3 PositionPrevious` | Bookmark property - the position of the particle from the previous frame - used to calculate velocity. |
+| `Vector3 Acceleration`     | Bookmark property - The acceleration applied to this particle (i.e. combined from gravity, wind or any other forces). |
+| `bool IsAttached`          | Bookmark property - indicates whether particle's position is locked and not simulated (e.g. for attachment points). |
+| `Vector3D Tangent`         | Internal property - provides currently calculated visual tangent particle vector. |
+| `Vector3D Normal`          | Internal property - provides currently calculated visual normal particle vector. |
+| `Vector3D Binormal`        | Internal property - provides currently calculated visual binormal particle vector. |
+
+**\*** *All `bookmark` properties are here only for external simulation provider bookkeeping and only indicate how it have to be handled on the following steps, the only property provided from outside that is used by mesh generation is `PositionCurrent`.*  
+**\*** *All `internal` properties are being calculated and assigned by the Mesh generator, they can be fetched and used if needed, but should not be assigned from outside.*
+
+<sup>(TODO: Make providers implement interface/base with only `PositionCurrent`, so that bookmark properties were not exposed when not needed)</sup>
 
 ### Usage
 
