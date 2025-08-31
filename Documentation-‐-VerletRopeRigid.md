@@ -1,4 +1,4 @@
-# `VerletRopeRigidBody` Node
+# `VerletRopeRigid` Node
 This node implements rope fully relying on the engine's built-in physics system, allowing it to cover cases when the rope needs to physically interact with and exert forces on other objects in the scene, such as pushing crates or swinging into characters.
 
 It implements a physics-based rope by connecting a chain of internal `RigidBody3D` nodes using `PinJoint3D`s. However, this reliance on rigid bodies results in a less smooth and more computationally expensive simulation compared to the `VerletRopeSimulated` node. It offers fewer direct simulation controls and can appear more "crude" in its movement, trading nicer visual for robust physical interactions with the environment.
@@ -10,7 +10,7 @@ It implements a physics-based rope by connecting a chain of internal `RigidBody3
 |--|--|
 | Reset Rope (Apply Changes) | Propagates all updated values to the internal logic and recreates the rope with the initial state. |
 | Clone Rigid Bodies         | Clones internal physics configuration of the rope into editable sibling of the rope. |
-| Add Rigid Joint            | Adds a child `VerletRopeRigidJoint` to the current rope node in the edited scene. |
+| Add Rigid Joint            | Adds a child `VerletJointRigid` node to the current rope in the edited scene. |
 
 ### Simulation
 | Export variable | How it works |
@@ -60,5 +60,5 @@ This section is inherited from [VerletRopeMesh](https://github.com/Tshmofen/verl
 * If you do not need to affect other bodies physically - refer to [VerletRopeSimulated](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulated) node for better visuals and rope behavior.
 
 ## Related Pages
-* [VerletRopeRigidJoint](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeRigidJoint) - is being created by embed `Add Rigid Joint` tool button and is used to connect this rope instance to other bodies.
+* [VerletJointRigid](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletJointRigid) - is being created by embed `Add Rigid Joint` tool button and is used to connect this rope instance to other bodies.
 * [VerletRopeMesh](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeMesh) - is used internally by this node to render the actual rope mesh.
