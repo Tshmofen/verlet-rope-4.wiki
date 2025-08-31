@@ -10,15 +10,15 @@
     - Also you might refer to [the original addon](https://github.com/2nafish117/godot-verlet-rope/tree/master/addons/verlet_rope_gd) version for Godot 3 from [@2nafish117](https://github.com/2nafish117) that had full implementation in GDScript, but obviously is quite outdated.
 
 ## Nodes
-* **Q: What's the difference between `VerletRopeSimulated` and `VerletRopeRigidBody`?**
-  * **A**: The `VerletRopeSimulated` node uses a custom Verlet integration physics simulation: it offers smoother visuals, more simulation controls, and is best for ropes that need to look realistic but don't need to interact with physics engine directly. The `VerletRopeRigidBody` node is built from a chain of `RigidBody3D` nodes: it is less smooth and offers fewer controls, but can physically interact with and exert forces on other objects in the scene, making it the choice for interactive physics.
+* **Q: What's the difference between `VerletRopeSimulated` and `VerletRopeRigid`?**
+  * **A**: The `VerletRopeSimulated` node uses a custom Verlet integration physics simulation: it offers smoother visuals, more simulation controls, and is best for ropes that need to look realistic but don't need to interact with physics engine directly. The `VerletRopeRigid` node is built from a chain of `RigidBody3D` nodes: it is less smooth and offers fewer controls, but can physically interact with and exert forces on other objects in the scene, making it the choice for interactive physics.
 
 * **Q: How to attach a rope to a moving/static/physical object?**
-  * **A**: Use the corresponding joint node (either `VerletRopeSimulatedJoint` or `VerletRopeRigidJoint`) they all allow mentioned connections - there is also a quick action button at each rope panel that will create needed instance for you. But if you are creating the joint yourself, don't forget to assign the reference to the rope.
+  * **A**: Use the corresponding joint node (either `VerletJointSimulated` or `VerletJointRigid`) they all allow mentioned connections - there is also a quick action button at each rope panel that will create needed instance for you. But if you are creating the joint yourself, don't forget to assign the reference to the rope.
 
 ## Simulation
 * **Q: A rope is stretching too much or sagging. How can it be fixed?**
-  * **A**: Increase the `Stiffness` or `Stiffness Iterations` value to make the rope more elastic in case of `VerletRopeSimulated`. Higher values make the constraint solving more prominent, which prevents too much stretching. Though, for `VerletRopeRigidBody`, you cannot directly adjust that - using fewer segments or playing with physics settings might help.
+  * **A**: Increase the `Stiffness` or `Stiffness Iterations` value to make the rope more elastic in case of `VerletRopeSimulated`. Higher values make the constraint solving more prominent, which prevents too much stretching. Though, for `VerletRopeRigid`, you cannot directly adjust that - using fewer segments or playing with physics settings might help.
 
 * **Q: How can performance be managed for complex scenes with many ropes?**
   * **A**: Several strategies can help:
