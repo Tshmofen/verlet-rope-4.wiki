@@ -1,4 +1,4 @@
-# `CustomDistanceJoint` Node
+# `DistanceForceJoint` Node
 This node implements missing built-in distance joint. It is possible to configure distance-like joint using custom configurations of `Generic6DofJoint`, but it doesn't provide needed flexibility and behavior for specific usage - this node is used internally in `Simulated` version of the rope to address this. 
 
 This node works by applying force on both connected bodies at the point of connection when the distance between them exceeds some set value. See properties below that allow to configure this behavior.
@@ -21,6 +21,6 @@ This node works by applying force on both connected bodies at the point of conne
 | Force Easing | Determines force easing once it's being applied, is only relevant while force is less than `Max Force` and determines how fast it's rising depending on the distance. |
 
 ## Related Pages
-* [VerletRopeSimulatedJoint](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulatedJoint) - Simulated joint is using this node internally when corresponding `Distance Joint` settings are enabled.
+* [VerletJointSimulated](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletJointSimulated) - Simulated joint is using this node internally when corresponding `Distance Joint` settings are enabled.
 
 
