@@ -11,10 +11,10 @@
 Using those nodes it is possible to create a lot of different interactive situations: simple swinging chains, complex grappling hooks, draping cables, rope-connected physics bodies, realistic pulley systems, interactive vines, and many other things. Refer to the documentation below to see specific nodes descriptions and guides on setup and usage.
 
 <p align="center">
- <img width=600 src="https://github.com/Tshmofen/verlet-rope-4/blob/feature/rope-extension/images/example_physics_01.gif"/>
- <img width=600 src="https://github.com/Tshmofen/verlet-rope-4/blob/feature/rope-extension/images/example_physics_02.gif"/>
- <img width=600 src="https://github.com/Tshmofen/verlet-rope-4/blob/feature/rope-extension/images/example_physics_03.gif"/>
- <img width=600 src="https://github.com/Tshmofen/verlet-rope-4/blob/feature/rope-extension/images/example_game_01.gif"/>
+ <img width=440 src="https://github.com/Tshmofen/verlet-rope-4/blob/feature/rope-extension/images/example_physics_01.gif"/>
+ <img width=440 src="https://github.com/Tshmofen/verlet-rope-4/blob/feature/rope-extension/images/example_physics_02.gif"/>
+ <img width=440 src="https://github.com/Tshmofen/verlet-rope-4/blob/feature/rope-extension/images/example_physics_03.gif"/>
+ <img width=440 src="https://github.com/Tshmofen/verlet-rope-4/blob/feature/rope-extension/images/example_game_01.gif"/>
 </p>
 
 *And if you have any questions, feel free to ask in the [Issues](https://github.com/Tshmofen/verlet-rope-4/issues) section of this GitHub page. Thanks for the visit! <sub>Tshmofen / Timofey Ivanov <sub>*
