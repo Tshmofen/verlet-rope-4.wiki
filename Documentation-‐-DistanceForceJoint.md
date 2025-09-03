@@ -1,7 +1,24 @@
 # `DistanceForceJoint` Node
-This node implements missing built-in distance joint. It is possible to configure distance-like joint using custom configurations of `Generic6DofJoint`, but it doesn't provide needed flexibility and behavior for specific usage - this node is used internally in `Simulated` version of the rope to address this. 
+**This node implements missing built-in distance joint.** It is possible to configure distance-like joint using custom configurations of `Generic6DofJoint`, but it doesn't provide needed flexibility and behavior for specific usage - this node is used internally in `Simulated` version of the rope to address this. 
 
-This node works by applying force on both connected bodies at the point of connection when the distance between them exceeds some set value. See properties below that allow to configure this behavior.
+It works by applying force on both connected bodies at the corresponding points of connection, but only when the distance between them exceeds set value. See properties below to understand how to configure this behavior.
+
+<img width="600" alt="Distance Force Joint example" src="https://github.com/Tshmofen/verlet-rope-4/blob/feature/rope-extension/images/example_distance_force_joint_01.gif" />
+
+## Usage
+> [!NOTE]
+> This node is automatically being created internally by `VerletJointSimulated` when you configure `Distance Joint` settings and it has two `PhysicsBody3D` nodes attached - in those cases you don't have to configure this node separately.
+
+If you want to join two physics bodies based on distance without using rope or joint, this node can be used completely separately. Just add it anywhere using `Create New Node` dialog - it can be found under `Node` tree.
+
+<img width="600" alt="Distance Force Joint Creation" src="https://github.com/user-attachments/assets/778e3614-7a0b-4178-b0e6-6309cc29f491" />
+
+Once `DistanceForceJoint` is in the working tree, you just need to assign `Body A` and `Body B` nodes in it's settings for it to work. See properties descriptions below to understand how to alter the joint behavior.
+
+> [!NOTE]
+> The behavior heavily depends on the masses of the connected bodies and the current `MaxForce` - make sure to play around with this setting to see that the joint is affecting bodies properly.
+> * If force is too weak, the bodies will easily separate with each other no matter the distance between them.
+> * But if it's too strong, they might start moving explosively once the terminal distance is reached.
 
 ## Export Description
 
