@@ -20,6 +20,8 @@ Once `VerletJointRigid` is in the working tree, you just need to assign `Start B
 > The behavior of the joint depends on the masses of the connected bodies and the rope - there is no separate adjustment settings as in simulated variant, because this one just uses internal physics engine for constraint resolution.
 
 ## Export Description
+> [!WARNING]
+> The settings of this node only gonna be applied only after `Reset Joint` tool button is clicked or the scene is reloaded. Make sure to do that once you change any settings to see them applied.
 
 ### Actions
 | Button Action | How it works |
