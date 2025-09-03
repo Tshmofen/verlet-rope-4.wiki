@@ -3,7 +3,7 @@
 
 It works by applying force on both connected bodies at the corresponding points of connection, but only when the distance between them exceeds set value. See properties below to understand how to configure this behavior.
 
-<img width="600" alt="Distance Force Joint example" src="https://github.com/Tshmofen/verlet-rope-4/blob/feature/rope-extension/images/example_distance_force_joint_01.gif" />
+<img width="440" alt="Distance Force Joint example" src="https://github.com/Tshmofen/verlet-rope-4/blob/feature/rope-extension/images/example_distance_force_joint_01.gif" />
 
 ## Usage
 > [!NOTE]
@@ -11,7 +11,7 @@ It works by applying force on both connected bodies at the corresponding points 
 
 If you want to join two physics bodies based on distance without using rope or joint, this node can be used completely separately. Just add it anywhere using `Create New Node` dialog - it can be found under `Node` tree.
 
-<img width="600" alt="Distance Force Joint Creation" src="https://github.com/user-attachments/assets/778e3614-7a0b-4178-b0e6-6309cc29f491" />
+<img width="440" alt="Distance Force Joint Creation" src="https://github.com/user-attachments/assets/778e3614-7a0b-4178-b0e6-6309cc29f491" />
 
 Once `DistanceForceJoint` is in the working tree, you just need to assign `Body A` and `Body B` nodes in it's settings for it to work. See properties descriptions below to understand how to alter the joint behavior.
 
