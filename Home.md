@@ -14,7 +14,7 @@ Using those nodes it is possible to create a lot of different interactive situat
 ## Contents
 See pages on the following topics:
 * [Installation Guide](/Tshmofen/verlet-rope-4/wiki/Guide-%E2%80%90-Installation)
-* [How-to-use Guide](/Tshmofen/verlet-rope-4/wiki/Guide-%E2%80%90-How%E2%80%90to%E2%80%90use) (TBD)
+* [Migration Guide](/Tshmofen/verlet-rope-4/wiki/Guide-%E2%80%90-Migration)
 * **`Documentation`**
   - `Full-featured Ropes`
     * [`VerletRopeSimulated`](/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulated)
