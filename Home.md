@@ -2,17 +2,13 @@
 
 
 <p align="center"><img height="165" alt="Verlet Rope Logo" src="https://github.com/Tshmofen/verlet-rope-4/blob/feature/rope-extension/icon.svg"/></p>
-<h3 align="center">Verlet Rope Wiki</h3>
+<h1 align="center">Welcome to the Verlet Rope 4 Wiki!</h1>
 
-**Welcome to the `Verlet Rope 4` wiki!** 
- 
-This is a .NET 8 addon for Godot 4.4+ .NET that provides a flexible toolkit for creating dynamic and physics-based ropes in 3D scenes. It offers two specialized types of ropes: 
+**This is a .NET 8 addon for Godot 4.4+ .NET that provides a flexible toolkit for creating dynamic and physics-based ropes in 3D scenes.** It offers two specialized types of ropes: 
 * The customizable `VerletRopeSimulated` for smooth and performant visual ropes that react to environment, wind and gravity using Verlet Integration;
 * And the physics-engine based `VerletRopeRigid` for ropes that can push and collide with other objects in the game world.
 
 Using those nodes it is possible to create a lot of different interactive situations: simple swinging chains, complex grappling hooks, draping cables, rope-connected physics bodies, realistic pulley systems, interactive vines, and many other things. Refer to the documentation below to see specific nodes descriptions and guides on setup and usage.
-
-*And if you have any questions, feel free to ask in the [Issues](https://github.com/Tshmofen/verlet-rope-4/issues) section of this GitHub page. Thanks for the visit! <sub>Tshmofen / Timofey Ivanov <sub>*
 
 <p align="center">
  <img width=600 src="https://github.com/Tshmofen/verlet-rope-4/blob/feature/rope-extension/images/example_physics_01.gif"/>
@@ -20,6 +16,8 @@ Using those nodes it is possible to create a lot of different interactive situat
  <img width=600 src="https://github.com/Tshmofen/verlet-rope-4/blob/feature/rope-extension/images/example_physics_03.gif"/>
  <img width=600 src="https://github.com/Tshmofen/verlet-rope-4/blob/feature/rope-extension/images/example_game_01.gif"/>
 </p>
+
+*And if you have any questions, feel free to ask in the [Issues](https://github.com/Tshmofen/verlet-rope-4/issues) section of this GitHub page. Thanks for the visit! <sub>Tshmofen / Timofey Ivanov <sub>*
 
 ## Contents
 See pages on the following topics:
