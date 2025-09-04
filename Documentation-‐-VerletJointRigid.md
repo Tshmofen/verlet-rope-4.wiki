@@ -3,7 +3,7 @@
 
 It functions by creating internal `PinJoint3D` connections, allowing you to pin either the start, the end, or both points of the rope to the specific `PhysicsBody3D` nodes or static points in the world.
 
-<img width="440" alt="Verlet Joint Rigid example" src="https://github.com/Tshmofen/verlet-rope-4/blob/feature/rope-extension/images/example_verlet_joint_rigid_01.gif" />
+<img width="440" alt="Verlet Joint Rigid example" src="https://github.com/Tshmofen/verlet-rope-4/blob/master/images/example_verlet_joint_rigid_01.gif" />
 
 ## Usage
 > [!NOTE]
