@@ -7,7 +7,7 @@ It functions by creating internal `PinJoint3D` connections, allowing you to pin 
 
 ## Usage
 > [!NOTE]
-> As this node relies on internal physics engine, connected bodies and the rope will always be affecting each other. If you want to attach rope to something without affecting physics refer to [VerletRopeSimulated](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulated) and corresponding joint.
+> As this node relies on internal physics engine, connected bodies and the rope will always be affecting each other. If you want to attach rope to something without affecting physics refer to [`VerletRopeSimulated`](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulated) and corresponding joint.
 
 This node relies on having a reference to `VerletRopeRigid`. It can be created using `Add Rigid Joint` tool button of the corresponding rope panel or just added it anywhere using `Create New Node` dialog - here it can be found under `Node` tree.
 
@@ -21,7 +21,7 @@ Once `VerletJointRigid` is in the working tree, you just need to assign `Start B
 
 ## Export Description
 > [!WARNING]
-> The settings of this node only gonna be applied only after `Reset Joint` tool button is clicked or the scene is reloaded. Make sure to do that once you change any settings to see them applied.
+> The settings of this node only gonna be applied after `Reset Joint` tool button is clicked or the scene is reloaded. Make sure to do that once you change any settings to see them applied.
 
 ### Actions
 | Button Action | How it works |
