@@ -1,9 +1,27 @@
 # `VerletRopeRigid` Node
-This node implements rope fully relying on the engine's built-in physics system, allowing it to cover cases when the rope needs to physically interact with and exert forces on other objects in the scene, such as pushing crates or swinging into characters.
+**This node implements rope fully relying on the engine's built-in physics system**, allowing it to cover cases when the rope needs to physically interact with and exert forces on other objects in the scene, such as pushing crates or swinging into characters.
 
 It implements a physics-based rope by connecting a chain of internal `RigidBody3D` nodes using `PinJoint3D`s. However, this reliance on rigid bodies results in a less smooth and more computationally expensive simulation compared to the `VerletRopeSimulated` node. It offers fewer direct simulation controls and can appear more "crude" in its movement, trading nicer visual for robust physical interactions with the environment.
 
+<img width="440" alt="Verlet Joint Rigid example" src="https://github.com/Tshmofen/verlet-rope-4/blob/feature/rope-extension/images/example_verlet_joint_rigid_01.gif" />
+
+## Usage
+> [!NOTE]
+> This node relies on internal physics for behavior, if you don't need that and only want nice visuals, please refer to [`VerletRopeSimulated`](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulated) as it provides more options and is more performant.
+
+This node can be added anywhere using `Create New Node` dialog - here it can be found under `Node3D` tree.
+
+<img width="440" alt="Verlet Rope Rigid create example" src="https://github.com/user-attachments/assets/5a9decf5-e455-4d16-a8aa-69be5149bd14" />
+
+Once `VerletRopeRigid` is in the working tree you are set - adjust the simulation and physics properties as you need. You can connect the rope to other bodies using [`VerletJointRigid`](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletJointRigid) that can be created using the exposed tool button.
+
+<img width="440" alt="Verlet Joint Rigid tool example" src="https://github.com/user-attachments/assets/84017c0f-0b10-447f-8215-11b0ccda3c36" />
+
+You can see properties descriptions below to understand how to alter the rope's behavior.
+
 ## Export Description
+> [!WARNING]
+> The settings of this node only gonna be applied after `Reset Rope` tool button is clicked or the scene is reloaded. Make sure to do that once you change any settings to see them applied.
 
 ### Actions
 | Button Action | How it works |
@@ -55,9 +73,6 @@ This section is inherited from [VerletRopeMesh](https://github.com/Tshmofen/verl
 | Use Debug Particles            | Draws orientation axis from every actual particle positions when enabled. |
 | Use Visible On Screen Notifier | Creates a child `VisibleOnScreenNotifier3D` for the rope when enabled. Is only triggered on `_Ready` calls. |
 | Material Override              | Propagates custom material for internal `VerletRopeMesh` rendering. |
-
-## Notes
-* If you do not need to affect other bodies physically - refer to [VerletRopeSimulated](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulated) node for better visuals and rope behavior.
 
 ## Related Pages
 * [VerletJointRigid](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletJointRigid) - is being created by embed `Add Rigid Joint` tool button and is used to connect this rope instance to other bodies.
