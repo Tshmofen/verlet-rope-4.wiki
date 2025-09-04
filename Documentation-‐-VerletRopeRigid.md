@@ -3,7 +3,7 @@
 
 It implements a physics-based rope by connecting a chain of internal `RigidBody3D` nodes using `PinJoint3D`s. However, this reliance on rigid bodies results in a less smooth and more computationally expensive simulation compared to the `VerletRopeSimulated` node. It offers fewer direct simulation controls and can appear more "crude" in its movement, trading nicer visual for robust physical interactions with the environment.
 
-<img width="440" alt="Verlet Joint Rigid example" src="https://github.com/Tshmofen/verlet-rope-4/blob/feature/rope-extension/images/example_verlet_joint_rigid_01.gif" />
+<img width="440" alt="Verlet Joint Rigid example" src="https://github.com/Tshmofen/verlet-rope-4/blob/master/images/example_verlet_joint_rigid_01.gif" />
 
 ## Usage
 > [!NOTE]
