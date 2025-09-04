@@ -1,9 +1,27 @@
 # `VerletRopeSimulated` Node
-This node implements dynamic, simulation-driven rope that (depending on configuration) can swing, sag, and collide with the environment even within the Editor. It can be used for simulating realistic cables, vines, chains, or any other flexible connectors that react to gravity, wind forces or external physical bodies.
+**This node implements dynamic, simulation-driven rope** that (depending on configuration) can swing, sag, and collide with the environment even within the Editor. It can be used for simulating realistic cables, vines, chains, or any other flexible connectors that react to gravity, wind forces or external physical bodies.
 
 The rope works by simulating a set of points using [Verlet Integration](https://en.wikipedia.org/wiki/Verlet_integration) approach and by applying additional constraints and forces on top of that. The final rendering is being done using internal `VerletRopeMesh` node. See the properties below that allow to configure this behavior.
 
+<img width=440 src="https://github.com/Tshmofen/verlet-rope-4/blob/feature/rope-extension/images/example_physics_01.gif"/>
+
+## Usage
+> [!NOTE]
+> This node simulates physical behavior and only allows incoming collisions, if you need accurate physics interaction in both ways, please refer to [`VerletRopeRigid`](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeRigid).
+
+This node can be added anywhere using `Create New Node` dialog - here it can be found under `Node3D` tree.
+
+<img width="440" alt="Verlet Rope Simulated create example" src="https://github.com/user-attachments/assets/11852c66-4191-4960-bdf5-43905f14272f" />
+
+Once `VerletRopeSimulated` is in the working tree you are set - adjust the simulation and physics properties as you need. You can connect the rope to other bodies using [`VerletJointSimulated`](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletJointSimulated) that can be created using the exposed tool button.
+
+<img width="440" alt="Verlet Joint Simulated tool example" src="https://github.com/user-attachments/assets/d6275218-778f-48a5-842b-f5aa79e4715d" />
+
+You can see properties descriptions below to understand how to alter the rope's behavior.
+
 ## Export Description
+> [!WARNING]
+> The settings of this node only gonna be applied after `Reset Rope` tool button is clicked or the scene is reloaded. Make sure to do that once you change any settings to see them applied.
 
 ### Actions
 | Button Action | How it works |
@@ -22,6 +40,12 @@ The rope works by simulating a set of points using [Verlet Integration](https://
 | Is Disabled When Invisible | Determines if the rope simulation is disabled when the rope is not on the screen (only available when `UseVisibleOn ScreenNotifier = true`). If `VerletJointSimulated` is used to connect bodies, it might be better to disable this option to prevent de-syncs. |
 | Simulation Behavior   | Determines how rope is being simulated: <br/> `None` - Rope is disabled; <br/> `Game` - Only simulated in the game; <br/> `Editor` - Rope is simulated in both game and editor; <br/> `Selected` - Rope is simulated in game and only simulated in editor when selected. |
 
+> [!TIP]
+> Odd number of `SimulationParticles` is recommended for ropes attached on both sides (when using corresponding `VerletJointSimulated`) for a smoother rope at its lowest point.
+
+> [!TIP]
+> `SimulationRate` can be used to increase performance by lowering it when rope is not moving much or is far away.
+
 ### Gravity
 | Export variable | How it works |
 |--|--|
@@ -37,6 +61,9 @@ The rope works by simulating a set of points using [Verlet Integration](https://
 | Wind Noise     | `FastNoiseLite` object used as a base for wind, controls the turbulence of the wind. |
 | Wind Noise Min | Determines min clamped value of the noise at any point. Recommended to have the same sign as max for consistent wind direction. |
 | Wind Noise Max | Determines max clamped value of the noise at any point. Recommended to have the same sign as min for consistent wind direction. |
+
+> [!TIP]
+> Use global saved `FastNoiseLite` resource across different ropes for a global wind setting.
 
 ### Damping
 | Export variable | How it works |
@@ -58,6 +85,9 @@ The rope works by simulating a set of points using [Verlet Integration](https://
 | Ray Cast Hit From Inside | Enables collision hits from inside the body for internal ray casting.  |
 | Ray Cast Hit Back Faces  | Enables collision hits to back faces for internal ray casting. |
 
+> [!NOTE]
+> Dynamic collisions will provide best results with simple shapes like spheres, cylinders or capsules that are equally centered on itself, complex geometry might not collide very well.
+
 ### Quick Presets Actions
 | Button Action | How it works |
 |--|--|
@@ -75,12 +105,6 @@ This section is inherited from [VerletRopeMesh](https://github.com/Tshmofen/verl
 | Use Debug Particles            | Draws orientation axis from every actual particle positions when enabled. |
 | Use Visible On Screen Notifier | Creates a child `VisibleOnScreenNotifier3D` for the rope when enabled. Is only triggered on `_Ready` calls. |
 | Material Override              | Propagates custom material for internal `VerletRopeMesh` rendering. |
-
-## Notes
-* Odd number of `SimulationParticles` is recommended for ropes attached on both sides (when using corresponding `VerletJointSimulated`) for a smoother rope at its lowest point.
-*  Use global saved `FastNoiseLite` resource across different ropes for a global wind setting.
-* `SimulationRate` can be used to increase performance by lowering it when rope is not moving much or is far away.
-* Dynamic collisions will provide best results with simple shapes like spheres, cylinders or capsules that are equally centered on itself, complex geometry might not collide very well.
 
 ## Related Pages
 * [VerletJointSimulated](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletJointSimulated) - is being created by embed `Add Simulated Joint` tool button and is used to connect this rope instance to other bodies.
