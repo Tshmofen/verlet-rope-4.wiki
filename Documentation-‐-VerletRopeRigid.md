@@ -9,6 +9,9 @@ It implements a physics-based rope by connecting a chain of internal `RigidBody3
 > [!NOTE]
 > This node relies on internal physics for behavior, if you don't need that and only want nice visuals, please refer to [`VerletRopeSimulated`](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulated) as it provides more options and is more performant.
 
+> [!CAUTION]
+> As this rope is fully physical it should not be updated in `_Process` or moved using `Position` properties (even via parent). All the movement should be done via `_PhysicsProcess` and by applying forces. Otherwise as any other physical body it might lose collisions or move incorrectly.
+
 This node can be added anywhere using `Create New Node` dialog - here it can be found under `Node3D` tree.
 
 <img width="440" alt="Verlet Rope Rigid create example" src="https://github.com/user-attachments/assets/5a9decf5-e455-4d16-a8aa-69be5149bd14" />
