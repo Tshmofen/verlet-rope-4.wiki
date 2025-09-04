@@ -85,6 +85,9 @@ The rope can also be manipulated via code, it exposes all the properties mention
 | `RopeParticle? GetParticle(int)` | Retrieves particle data by index, supports negative indexes. The corresponding returned object is described [here](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeMesh#ropeparticle-struct). |
 | `int GetParticleCount()` | Returns current simulated particles amount. |
 
+> [!TIP]
+> Don't forget to call `CreateRope()` after any property change, otherwise it will only be applied after next rope reset or scene reload.
+
 ## Related Pages
 * [VerletJointRigid](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletJointRigid) - is being created by embed `Add Rigid Joint` tool button and is used to connect this rope instance to other bodies.
 * [VerletRopeMesh](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeMesh) - is used internally by this node to render the actual rope mesh.
