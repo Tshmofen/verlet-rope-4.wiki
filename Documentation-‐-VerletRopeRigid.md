@@ -74,6 +74,17 @@ This section is inherited from [VerletRopeMesh](https://github.com/Tshmofen/verl
 | Use Visible On Screen Notifier | Creates a child `VisibleOnScreenNotifier3D` for the rope when enabled. Is only triggered on `_Ready` calls. |
 | Material Override              | Propagates custom material for internal `VerletRopeMesh` rendering. |
 
+## Programmatic Access
+The rope also can be manipulated via code, it exposes all the properties mentioned above and the following public methods.
+| method | How it works |
+|--|--|
+| `void CreateRope()` | Resets the rope and all corresponding properties, have to be called after any property changes. It is being called when you press `Reset Rope` quick button. |
+| `void DestroyRope()` | Removes underlying particles data and disables rendering. Rope should be created using `CreateRope` to start working again. |
+| `void CreateJoint()` | Creates child `VerletJointRigid` node and adds it to the tree. Is being created via `Deferred`, so one frame have to be awaited to get the joint instance. |
+| `public void CloneRigidBodies(int actionId = 0, bool toCreate = true)` | Recreates current internal structure of the rope in a sibling node. Is being created via `Deferred`, so one frame have to be awaited to get the joint instance. The exposed arguments are used for editor `UndoRedo` and can be ignored. |
+| `RopeParticle? GetParticle(int)` | Retrieves particle data by index, supports negative indexes. The corresponding returned object is described [here](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeMesh#ropeparticle-struct). |
+| `int GetParticleCount()` | Returns current simulated particles amount. |
+
 ## Related Pages
 * [VerletJointRigid](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletJointRigid) - is being created by embed `Add Rigid Joint` tool button and is used to connect this rope instance to other bodies.
 * [VerletRopeMesh](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeMesh) - is used internally by this node to render the actual rope mesh.
