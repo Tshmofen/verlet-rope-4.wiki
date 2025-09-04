@@ -3,7 +3,7 @@
 
 By default it provides a one-way constraint, meaning the rope will follow the connected bodies, but it will not physically affect them, resulting in purely visual behavior. It also possible to enable `Distance Joint` allowing to configure additional constraint on connected `PhysicsBody3D` nodes providing illusion of rope preventing the bodies from separating.
 
-<img width="440" alt="Verlet Joint Simulated example" src="https://github.com/Tshmofen/verlet-rope-4/blob/feature/rope-extension/images/example_verlet_joint_simulated_01.gif" />
+<img width="440" alt="Verlet Joint Simulated example" src="https://github.com/Tshmofen/verlet-rope-4/blob/master/images/example_verlet_joint_simulated_01.gif" />
 
 ## Usage
 > [!NOTE]
