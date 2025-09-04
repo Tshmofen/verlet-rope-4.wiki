@@ -107,7 +107,7 @@ This section is inherited from [VerletRopeMesh](https://github.com/Tshmofen/verl
 | Material Override              | Propagates custom material for internal `VerletRopeMesh` rendering. |
 
 ## Programmatic Access
-The rope also can manipulated updated via code, it exposes all the properties mentioned above and the following public methods.
+The rope also can be manipulated updated via code, it exposes all the properties mentioned above and the following public methods.
 | method | How it works |
 |--|--|
 | `void CreateRope()` | Resets the rope and all corresponding properties, have to be called after any property changes. It is being called when you press `Reset Rope` quick button. |
