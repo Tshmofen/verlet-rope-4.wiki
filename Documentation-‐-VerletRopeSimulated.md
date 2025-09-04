@@ -3,7 +3,7 @@
 
 The rope works by simulating a set of points using [Verlet Integration](https://en.wikipedia.org/wiki/Verlet_integration) approach and by applying additional constraints and forces on top of that. The final rendering is being done using internal `VerletRopeMesh` node. See the properties below that allow to configure this behavior.
 
-<img width=440 src="https://github.com/Tshmofen/verlet-rope-4/blob/feature/rope-extension/images/example_physics_01.gif"/>
+<img width=440 src="https://github.com/Tshmofen/verlet-rope-4/blob/master/images/example_physics_01.gif"/>
 
 ## Usage
 > [!NOTE]
