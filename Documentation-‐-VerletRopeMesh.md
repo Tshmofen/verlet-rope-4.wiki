@@ -1,9 +1,22 @@
 # `VerletRopeMesh` Node
-This node is a dedicated visual component that generates and renders a dynamic rope mesh from a provided set of points. It handles all aspects of the rope's appearance, but contains no physical logic itself - physics to be driven by a simulation provider, which calculates particle positions externally and updates them every frame. 
+**This node is a dedicated visual component that generates and renders a dynamic rope mesh from a provided set of points.** It handles all aspects of the rope's appearance, but contains no physical logic itself - physics to be driven by a simulation provider, which calculates particle positions externally and updates them every frame. 
 
 This node works by generating plane mesh in relation to the current main `Camera3D` position and the distance to it. It will not produce any results without external programmatic access (checkout corresponding section below for details). Also, see properties below for allowed behavior configuration.
 
+<img width=440 src="https://github.com/Tshmofen/verlet-rope-4/blob/feature/rope-extension/images/example_physics_03.gif"/>
+
+## Usage
+This node can be added anywhere using `Create New Node` dialog - here it can be found under `Node3D` -> `VisualInstance3D` -> `GeometryInstance3D` -> `MeshInstance3D` tree.
+
+<img width="440" alt="Verlet Rope Mesh create example" src="https://github.com/user-attachments/assets/cdf463e0-785e-426b-840b-a77d79be5e6f" />
+
+Once `VerletRopeMesh` is in the working tree you are only partially set - only future visuals adjustment is available here. For rope to display actual mesh, you need to push particle positions to it via scripts.
+
+You can see properties descriptions below to see available visuals or refer to `Programmatic Access` to find out how to use it via scripts.
+
 ## Export Description
+> [!WARNING]
+> This node is only needed if you want to write your own custom physics provider for the rope. It will not do anything without corresponding wrapper logic. If you just need the fully-featured rope, please refer to [`VerletRopeSimulated`](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulated) or [`VerletRopeRigid`](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeRigid).
 
 ### Visuals
 | Export variable | How it works |
@@ -43,12 +56,13 @@ This structure holds the data for a single particle in the rope simulation. It i
 | `Vector3D Normal`          | Internal property - provides currently calculated visual normal particle vector. |
 | `Vector3D Binormal`        | Internal property - provides currently calculated visual binormal particle vector. |
 
-**\*** *All `bookmark` properties are here only for external simulation provider bookkeeping and only indicate how it have to be handled on the following steps, the only property provided from outside that is used by mesh generation is `PositionCurrent`.*  
-**\*** *All `internal` properties are being calculated and assigned by the Mesh generator, they can be fetched and used if needed, but should not be assigned from outside.*
+> [!NOTE]
+> **\*** *All `bookmark` properties are here only for external simulation provider bookkeeping and only indicate how it have to be handled on the following steps, the only property provided from outside that is used by mesh generation is `PositionCurrent`.*  
+> **\*** *All `internal` properties are being calculated and assigned by the Mesh generator, they can be fetched and used if needed, but should not be assigned from outside.*
 
 <sup>(TODO: Make providers implement interface/base with only `PositionCurrent`, so that bookmark properties were not exposed when not needed)</sup>
 
-### Usage
+### Simulation Logic
 
 A typical simulation loop in a parent node would look like this:
 
@@ -56,7 +70,8 @@ A typical simulation loop in a parent node would look like this:
 2.  **Simulate**: In `_PhysicsProcess(double delta)`, update the `PositionCurrent` and `PositionPrevious` of each particle based on your custom physics, constraints, and collisions.
 3.  **Render**: After updating the particle positions, call `_verletRopeMesh.DrawRopeParticles(myParticleData)` to render the current state.
 
-This design separates the visual representation from the physics logic, allowing to create custom rope behaviors while leveraging the built-in, completely separated mesh generation.
+> [!NOTE]
+> This design separates the visual representation from the physics logic, allowing to create custom rope behaviors while leveraging the built-in, completely separated mesh generation.
 
 ## Related Pages
 * [VerletRopeSimulated](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulated) - `VerletRopeMesh` is being used internally for visuals rendering.
