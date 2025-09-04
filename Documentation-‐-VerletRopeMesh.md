@@ -3,7 +3,7 @@
 
 This node works by generating plane mesh in relation to the current main `Camera3D` position and the distance to it. It will not produce any results without external programmatic access (checkout corresponding section below for details). Also, see properties below for allowed behavior configuration.
 
-<img width=440 src="https://github.com/Tshmofen/verlet-rope-4/blob/feature/rope-extension/images/example_physics_03.gif"/>
+<img width=440 src="https://github.com/Tshmofen/verlet-rope-4/blob/master/images/example_physics_03.gif"/>
 
 ## Usage
 This node can be added anywhere using `Create New Node` dialog - here it can be found under `Node3D` -> `VisualInstance3D` -> `GeometryInstance3D` -> `MeshInstance3D` tree.
