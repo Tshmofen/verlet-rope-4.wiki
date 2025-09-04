@@ -58,6 +58,12 @@ You can see properties descriptions below to understand how to alter the joint b
 | Joint Max Force    | Max physical force that can be applied between connected bodies to reduce their distance below specified max value. |
 | Joint Force Easing | Determines force easing once it's applied, is only relevant while force is less than `Max Force` and determines how fast it's rising depending on the distance. |
 
+## Programmatic Access
+The joint can also be manipulated via code, it exposes all the properties mentioned above and the following public method.
+| Method | How it works |
+|--|--|
+| `void ResetJoint()` | Resets the joined rope and all joint properties, have to be called after any property changes. It is being called when you press `Reset Joint` quick button. |
+
 ## Related Pages
 * [VerletRopeSimulated](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulated) - is the rope variant this joint applies constraints to.
 * [DistanceForceJoint](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-DistanceForceJoint) - is used internally by this node to apply distance constraint.
