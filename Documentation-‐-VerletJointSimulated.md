@@ -25,7 +25,7 @@ You can see properties descriptions below to understand how to alter the joint b
 
 ## Export Description
 > [!WARNING]
-> The settings of this node only gonna be applied only after `Reset Joint` tool button is clicked or the scene is reloaded. Make sure to do that once you change any settings to see them applied.
+> The settings of this node only gonna be applied after `Reset Joint` tool button is clicked or the scene is reloaded. Make sure to do that once you change any settings to see them applied.
 
 ### Actions
 | Button Action | How it works |
