@@ -3,7 +3,7 @@
 
 It works by applying force on both connected bodies at the corresponding points of connection, but only when the distance between them exceeds set value. See properties below to understand how to configure this behavior.
 
-<img width="440" alt="Distance Force Joint example" src="https://github.com/Tshmofen/verlet-rope-4/blob/feature/rope-extension/images/example_distance_force_joint_01.gif" />
+<img width="440" alt="Distance Force Joint example" src="https://github.com/Tshmofen/verlet-rope-4/blob/master/images/example_distance_force_joint_01.gif" />
 
 ## Usage
 > [!NOTE]
