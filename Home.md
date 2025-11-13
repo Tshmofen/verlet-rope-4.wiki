@@ -1,6 +1,3 @@
-***The Wiki is prepared for currently unreleased version 2.0 and so is not yet ready - please refer to [main page `readme.md`](https://github.com/Tshmofen/verlet-rope-4) for up-to-date documentation.***
-
-
 <p align="center"><img height="165" alt="Verlet Rope Logo" src="https://github.com/Tshmofen/verlet-rope-4/blob/master/icon.svg"/></p>
 <h1 align="center">Welcome to the Verlet Rope 4 Wiki!</h1>
 
