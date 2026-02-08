@@ -37,6 +37,12 @@ Once `DistanceForceJoint` is in the working tree, you just need to assign `Body 
 | Max Force    | Max physical force that can be applied between connected bodies to reduce the distance between them below specified max value. |
 | Force Easing | Determines force easing once it's being applied, is only relevant while force is less than `Max Force` and determines how fast it's rising depending on the distance. |
 
+## Programmatic Access
+The joint can also be manipulated via code, it exposes all the properties mentioned above and the following public property.
+| Method | How it works |
+|--|--|
+| `Func<bool> IsAppliedCustomCondition` | Determines custom condition for force applying, if returns `false` - the joint does nothing. Can be used to disable joint when external context requires it (e.g. `VerletRopeSimulated` is not created yet). |
+
 ## Related Pages
 * [VerletJointSimulated](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletJointSimulated) - Simulated joint is using this node internally when corresponding `Distance Joint` settings are enabled.
 
