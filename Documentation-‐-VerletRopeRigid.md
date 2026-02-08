@@ -36,6 +36,7 @@ You can see properties descriptions below to understand how to alter the rope's 
 ### Simulation
 | Export variable | How it works |
 |--|--|
+| Is Created On Ready | Determines whether rope is immediately created on `_Ready` call or have to be manually created via `CreateRope` method. |
 | Simulation Segments | Determines amount of separate physical segments used in simulation, formally total particles amount for mesh visuals is `SimulationSegments` + 1. |
 
 ### Physics - Collision
@@ -87,6 +88,9 @@ The rope can also be manipulated via code, it exposes all the properties mention
 | `public void CloneRigidBodies(int actionId = 0, bool toCreate = true)` | Recreates current internal structure of the rope in a sibling node. Is being created via `Deferred`, so one frame have to be awaited to get the joint instance. The exposed arguments are used for editor `UndoRedo` and can be ignored. |
 | `RopeParticle? GetParticle(int)` | Retrieves particle data by index, supports negative indexes. The corresponding returned object is described [here](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeMesh#ropeparticle-struct). |
 | `int GetParticleCount()` | Returns current simulated particles amount. |
+| `void SetAttachmentPoints(PhysicsBody3D startBody, Node3D startLocation, PhysicsBody3D endBody, Node3D endLocation)` | Manually sets attachment points of the Rope without using corresponding `VerletJoint` instance. Throws an exception if used when `VerletJoint` is already set. |
+| `void SetJoint(BaseVerletJoint joint, bool toResetRope = true)` | Configures current joint of the rope to determine which points are used as rope connections, and recreates the rope if requested and was already created. |
+| `bool IsRopeCreated { get; }` | Returns whether rope is created at the moment, managed via `CreateRope` and `DestroyRope` methods. |
 
 > [!TIP]
 > Don't forget to call `CreateRope()` after any property change, otherwise it will only be applied after next rope reset or scene reload.
