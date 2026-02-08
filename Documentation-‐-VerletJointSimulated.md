@@ -62,7 +62,7 @@ You can see properties descriptions below to understand how to alter the joint b
 The joint can also be manipulated via code, it exposes all the properties mentioned above and the following public method.
 | Method | How it works |
 |--|--|
-| `void ResetJoint()` | Resets the joined rope and all joint properties, have to be called after any property changes. It is being called when you press `Reset Joint` quick button. |
+| `void ResetJoint(bool toResetRope = true)` | Resets the joined rope (if requested and created) and all joint properties, have to be called after any property changes. It is being called when you press `Reset Joint` quick button. |
 
 ## Related Pages
 * [VerletRopeSimulated](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulated) - is the rope variant this joint applies constraints to.
