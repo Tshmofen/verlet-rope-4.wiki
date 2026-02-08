@@ -55,7 +55,7 @@ Once `VerletJointRigid` is in the working tree, you just need to assign `Start B
 The joint can also be manipulated via code, it exposes all the properties mentioned above and the following public method.
 | Method | How it works |
 |--|--|
-| `void ResetJoint()` | Resets the joined rope and all joint properties, have to be called after any property changes. It is being called when you press `Reset Joint` quick button. |
+| `void ResetJoint(bool toResetRope = true)` | Resets the joined rope (if requested and created) and all joint properties, have to be called after any property changes. It is being called when you press `Reset Joint` quick button. |
 
 ## Related Pages
 * [VerletRopeRigid](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeRigid) - is the rope variant this joint applies constraints to.
