@@ -32,6 +32,7 @@ You can see properties descriptions below to understand how to alter the rope's 
 ### Simulation
 | Export variable | How it works |
 |--|--|
+| Is Created On Ready | Determines whether rope is immediately created on `_Ready` call or have to be manually created via `CreateRope` method. |
 | Simulation Particles  | Determines amount of separate particles used is simulations, total segments amount is `SimulationParticles` minus 1. |
 | Simulation Rate       | Determines amount of rope calculations per second, but never exceeds physics tick rate. when value is set to 0 - the rope is updated every physics frame. As it is relies on physics process, it cannot exceed physics rate. |
 | Stiffness             | Akin to elasticity - it controls how much the verlet constraint corrects the rope to the expected positions. |
@@ -116,6 +117,9 @@ The rope can also be manipulated via code, it exposes all the properties mention
 | `void CreateJoint()` | Creates child `VerletJointSimulated` node and adds it to the tree. Is being created via `Deferred`, so one frame have to be awaited to get the joint instance. |
 | `RopeParticle? GetParticle(int)` | Retrieves particle data by index, supports negative indexes. The corresponding returned object is described [here](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeMesh#ropeparticle-struct). |
 | `int GetParticleCount()` | Returns current simulated particles amount. |
+| `void SetAttachmentPoints(PhysicsBody3D startBody, Node3D startLocation, PhysicsBody3D endBody, Node3D endLocation)` | Manually sets attachment points of the Rope without using corresponding `VerletJoint` instance. Throws an exception if used when `VerletJoint` is already set. |
+| `void SetJoint(BaseVerletJoint joint, bool toResetRope = true)` | Configures current joint of the rope to determine which points are used as rope connections, and recreates the rope if requested and was already created. |
+| `bool IsRopeCreated { get; }` | Returns whether rope is created at the moment, managed via `CreateRope` and `DestroyRope` methods. |
 
 > [!TIP]
 > Don't forget to call `CreateRope()` after any property change, otherwise it will only be applied after next rope reset or scene reload.
