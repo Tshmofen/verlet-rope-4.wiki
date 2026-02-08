@@ -63,6 +63,7 @@ The joint can also be manipulated via code, it exposes all the properties mentio
 | Method | How it works |
 |--|--|
 | `void ResetJoint(bool toResetRope = true)` | Resets the joined rope (if requested and created) and all joint properties, have to be called after any property changes. It is being called when you press `Reset Joint` quick button. |
+| `List<Rid> GetPhysicsExceptionRids()` |  Returns physics `Rid`-s of connected bodies that are to be ignored by parent `VerletRopeSimulated` instance. |
 
 ## Related Pages
 * [VerletRopeSimulated](https://github.com/Tshmofen/verlet-rope-4/wiki/Documentation-%E2%80%90-VerletRopeSimulated) - is the rope variant this joint applies constraints to.
