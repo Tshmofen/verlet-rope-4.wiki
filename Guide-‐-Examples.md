@@ -1,4 +1,4 @@
-# Use Cases & Tutorials
+# Use Cases & Examples
 
 This page provides practical step‑by‑step tutorials for common scenarios using the Verlet Rope addon.  
 Each guide highlights a specific use case, explains which nodes and properties are involved, and includes code snippets where needed.
